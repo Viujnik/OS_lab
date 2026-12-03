@@ -1,0 +1,385 @@
+8     execve("/tmp/lab678/lab678", ["/tmp/lab678/lab678"], 0xffffcac1b318 /* 3 vars */) = 0
+8     wait4(-1, NULL, WNOHANG, NULL)    = -1 ECHILD (No child processes)
+8     wait4(-1, NULL, WNOHANG, NULL)    = -1 ECHILD (No child processes)
+8     clone3({flags=CLONE_VM|CLONE_VFORK|CLONE_CLEAR_SIGHAND, exit_signal=SIGCHLD, stack=0xffffab207000, stack_size=0x9000}, 88) = -1 ENOSYS (Function not implemented)
+8     clone(child_stack=0xffffab210000, flags=CLONE_VM|CLONE_VFORK|SIGCHLD <unfinished ...>
+9     execve("/tmp/lab678/lab678", ["/tmp/lab678/lab678", "--worker", "/tmp/lab678.uAYYKx", "1", "-1"], 0xfffffc3de478 /* 3 vars */ <unfinished ...>
+8     <... clone resumed>)              = 9
+9     <... execve resumed>)             = 0
+8     clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0xffffaa97f308, parent_tid=0xffffaa97efb0, exit_signal=0, stack=0xffffaa170000, stack_size=0x80e7c0, tls=0xffffaa97f600}, 88) = -1 ENOSYS (Function not implemented)
+8     clone(child_stack=0xffffaa97e7c0, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[10], tls=0xffffaa97f600, child_tidptr=0xffffaa97f308) = 10
+8     clone(child_stack=0xffffaa16e7c0, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[11], tls=0xffffaa16f600, child_tidptr=0xffffaa16f308) = 11
+11    socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 9
+11    connect(9, {sa_family=AF_UNIX, sun_path="/tmp/lab678.uAYYKx/n1"}, 23) = -1 ENOENT (No such file or directory)
+9     clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0xffffb89af308, parent_tid=0xffffb89aefb0, exit_signal=0, stack=0xffffb81a0000, stack_size=0x80e7c0, tls=0xffffb89af600}, 88) = -1 ENOSYS (Function not implemented)
+9     clone(child_stack=0xffffb89ae7c0, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[12], tls=0xffffb89af600, child_tidptr=0xffffb89af308) = 12
+9     clone(child_stack=0xffffb819e7c0, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[13], tls=0xffffb819f600, child_tidptr=0xffffb819f308) = 13
+9     unlinkat(AT_FDCWD, "/tmp/lab678.uAYYKx/n1", 0) = -1 ENOENT (No such file or directory)
+9     socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 9
+9     bind(9, {sa_family=AF_UNIX, sun_path="/tmp/lab678.uAYYKx/n1"}, 23) = 0
+9     listen(9, 100)                    = 0
+9     getsockname(9, {sa_family=AF_UNIX, sun_path="/tmp/lab678.uAYYKx/n1"}, [128 => 24]) = 0
+9     clone(child_stack=0xffffb798e7c0, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[14], tls=0xffffb798f600, child_tidptr=0xffffb798f308) = 14
+8     wait4(-1, NULL, WNOHANG, NULL)    = 0
+11    socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 9
+11    connect(9, {sa_family=AF_UNIX, sun_path="/tmp/lab678.uAYYKx/n1"}, 23) = 0
+13    accept4(9, NULL, NULL, SOCK_CLOEXEC <unfinished ...>
+11    getsockopt(9, SOL_SOCKET, SO_ERROR <unfinished ...>
+13    <... accept4 resumed>)            = 12
+11    <... getsockopt resumed>, [0], [4]) = 0
+13    getsockname(12, {sa_family=AF_UNIX, sun_path="/tmp/lab678.uAYYKx/n1"}, [128 => 24]) = 0
+13    getpeername(12, {sa_family=AF_UNIX}, [128 => 2]) = 0
+11    getsockname(9 <unfinished ...>
+13    getpeername(12 <unfinished ...>
+11    <... getsockname resumed>, {sa_family=AF_UNIX}, [128 => 2]) = 0
+13    <... getpeername resumed>, {sa_family=AF_UNIX}, [128 => 2]) = 0
+13    getsockopt(12, SOL_SOCKET, SO_PEERCRED <unfinished ...>
+11    getpeername(9 <unfinished ...>
+13    <... getsockopt resumed>, {pid=8, uid=0, gid=0}, [12]) = 0
+11    <... getpeername resumed>, {sa_family=AF_UNIX, sun_path="/tmp/lab678.uAYYKx/n1"}, [128 => 24]) = 0
+11    getsockopt(9, SOL_SOCKET, SO_PEERCRED, {pid=9, uid=0, gid=0}, [12]) = 0
+11    recvfrom(9, 0xffffa40019d8, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+11    sendto(9, "\377\0\0\0\0\0\0\0\7\177", 10, 0, NULL, 0) = 10
+13    recvfrom(12, "\377\0\0\0\0\0\0\0\7\177", 12, 0, NULL, NULL) = 10
+13    recvfrom(12, 0xffffb0001342, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+13    sendto(12, "\377\0\0\0\0\0\0\0\1\177\3", 11, 0, NULL, 0) = 11
+11    recvfrom(9, "\377\0\0\0\0\0\0\0\1\177\3", 12, 0, NULL, NULL) = 11
+11    recvfrom(9, 0xffffa40019e3, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+11    sendto(9, "\3\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 54, 0, NULL, 0) = 54
+13    recvfrom(12, "\3\1", 2, 0, NULL, NULL) = 2
+13    recvfrom(12, "NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 52, 0, NULL, NULL) = 52
+13    recvfrom(12, 0xffffb0003bc8, 8192, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+13    sendto(12, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 53, 0, NULL, 0) = 53
+13    sendto(12, "\4)\5READY\vSocket-Type\0\0\0\6ROUTER\10Identity\0\0\0\0", 43, 0, NULL, 0 <unfinished ...>
+11    recvfrom(9 <unfinished ...>
+13    <... sendto resumed>)             = 43
+11    <... recvfrom resumed>, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 53, 0, NULL, NULL) = 53
+11    recvfrom(9, "\4)\5READY\vSocket-Type\0\0\0\6ROUTER\10Identity\0\0\0\0", 8192, 0, NULL, NULL) = 43
+11    sendto(9, "\4/\5READY\vSocket-Type\0\0\0\6DEALER\10Identity\0\0\0\6node-1\0\30\1\0\0\0\0\0\0\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0", 75, 0, NULL, 0) = 75
+13    recvfrom(12, "\4/\5READY\vSocket-Type\0\0\0\6DEALER\10Identity\0\0\0\6node-1\0\30\1\0\0\0\0\0\0\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0", 8192, 0, NULL, NULL) = 75
+13    sendto(12, "\0\30\1\0\0\0\0\0\0\0\3\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0", 26, 0, NULL, 0) = 26
+11    recvfrom(9, "\0\30\1\0\0\0\0\0\0\0\3\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0", 8192, 0, NULL, NULL) = 26
+8     wait4(-1, NULL, WNOHANG, NULL)    = 0
+11    sendto(9, "\0\30\2\0\0\0\0\0\0\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0", 26, 0, NULL, 0) = 26
+13    recvfrom(12, "\0\30\2\0\0\0\0\0\0\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0", 8192, 0, NULL, NULL) = 26
+13    sendto(12, "\0\30\2\0\0\0\0\0\0\0\3\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0", 26, 0, NULL, 0) = 26
+11    recvfrom(9, "\0\30\2\0\0\0\0\0\0\0\3\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0", 8192, 0, NULL, NULL) = 26
+8     clone3({flags=CLONE_VM|CLONE_VFORK|CLONE_CLEAR_SIGHAND, exit_signal=SIGCHLD, stack=0xffffab207000, stack_size=0x9000}, 88) = -1 ENOSYS (Function not implemented)
+8     clone(child_stack=0xffffab210000, flags=CLONE_VM|CLONE_VFORK|SIGCHLD <unfinished ...>
+15    execve("/tmp/lab678/lab678", ["/tmp/lab678/lab678", "--worker", "/tmp/lab678.uAYYKx", "2", "-1"], 0xfffffc3de478 /* 3 vars */ <unfinished ...>
+8     <... clone resumed>)              = 15
+15    <... execve resumed>)             = 0
+11    sendto(9, "\0\30\3\0\0\0\0\0\0\0\1\0\0\0\1\0\0\0\2\0\0\0\0\0\0\0", 26, 0, NULL, 0) = 26
+13    recvfrom(12, "\0\30\3\0\0\0\0\0\0\0\1\0\0\0\1\0\0\0\2\0\0\0\0\0\0\0", 8192, 0, NULL, NULL) = 26
+13    socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 14
+13    connect(14, {sa_family=AF_UNIX, sun_path="/tmp/lab678.uAYYKx/n2"}, 23) = -1 ENOENT (No such file or directory)
+13    sendto(12, "\0\30\3\0\0\0\0\0\0\0\3\0\0\0\1\0\0\0\2\0\0\0\0\0\0\0", 26, 0, NULL, 0) = 26
+11    recvfrom(9, "\0\30\3\0\0\0\0\0\0\0\3\0\0\0\1\0\0\0\2\0\0\0\0\0\0\0", 8192, 0, NULL, NULL) = 26
+11    sendto(9, "\0\30\4\0\0\0\0\0\0\0\0\0\0\0\2\0\0\0\0\0\0\0\0\0\0\0", 26, 0, NULL, 0) = 26
+13    recvfrom(12, "\0\30\4\0\0\0\0\0\0\0\0\0\0\0\2\0\0\0\0\0\0\0\0\0\0\0", 8192, 0, NULL, NULL) = 26
+15    clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0xffffbc3cf308, parent_tid=0xffffbc3cefb0, exit_signal=0, stack=0xffffbbbc0000, stack_size=0x80e7c0, tls=0xffffbc3cf600}, 88) = -1 ENOSYS (Function not implemented)
+15    clone(child_stack=0xffffbc3ce7c0, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[16], tls=0xffffbc3cf600, child_tidptr=0xffffbc3cf308) = 16
+15    clone(child_stack=0xffffbbbbe7c0, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[17], tls=0xffffbbbbf600, child_tidptr=0xffffbbbbf308) = 17
+15    unlinkat(AT_FDCWD, "/tmp/lab678.uAYYKx/n2", 0) = -1 ENOENT (No such file or directory)
+15    socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 9
+15    bind(9, {sa_family=AF_UNIX, sun_path="/tmp/lab678.uAYYKx/n2"}, 23) = 0
+15    listen(9, 100)                    = 0
+15    getsockname(9, {sa_family=AF_UNIX, sun_path="/tmp/lab678.uAYYKx/n2"}, [128 => 24]) = 0
+15    clone(child_stack=0xffffbb3ae7c0, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[18], tls=0xffffbb3af600, child_tidptr=0xffffbb3af308) = 18
+8     wait4(-1, NULL, WNOHANG, NULL)    = 0
+13    socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 14
+13    connect(14, {sa_family=AF_UNIX, sun_path="/tmp/lab678.uAYYKx/n2"}, 23) = 0
+17    accept4(9, NULL, NULL, SOCK_CLOEXEC <unfinished ...>
+13    getsockopt(14, SOL_SOCKET, SO_ERROR <unfinished ...>
+17    <... accept4 resumed>)            = 12
+13    <... getsockopt resumed>, [0], [4]) = 0
+17    getsockname(12 <unfinished ...>
+13    getsockname(14 <unfinished ...>
+17    <... getsockname resumed>, {sa_family=AF_UNIX, sun_path="/tmp/lab678.uAYYKx/n2"}, [128 => 24]) = 0
+13    <... getsockname resumed>, {sa_family=AF_UNIX}, [128 => 2]) = 0
+13    getpeername(14 <unfinished ...>
+17    getpeername(12 <unfinished ...>
+13    <... getpeername resumed>, {sa_family=AF_UNIX, sun_path="/tmp/lab678.uAYYKx/n2"}, [128 => 24]) = 0
+17    <... getpeername resumed>, {sa_family=AF_UNIX}, [128 => 2]) = 0
+13    getsockopt(14, SOL_SOCKET, SO_PEERCRED, {pid=15, uid=0, gid=0}, [12]) = 0
+17    getpeername(12, {sa_family=AF_UNIX}, [128 => 2]) = 0
+17    getsockopt(12, SOL_SOCKET, SO_PEERCRED, {pid=9, uid=0, gid=0}, [12]) = 0
+13    recvfrom(14, 0xffffb0012048, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+13    sendto(14, "\377\0\0\0\0\0\0\0\6\177", 10, 0, NULL, 0) = 10
+17    recvfrom(12, "\377\0\0\0\0\0\0\0\6\177", 12, 0, NULL, NULL) = 10
+17    recvfrom(12, 0xffffb4001342, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+17    sendto(12, "\377\0\0\0\0\0\0\0\1\177\3", 11, 0, NULL, 0) = 11
+13    recvfrom(14, "\377\0\0\0\0\0\0\0\1\177\3", 12, 0, NULL, NULL) = 11
+13    recvfrom(14, 0xffffb0012053, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+13    sendto(14, "\3\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 54, 0, NULL, 0) = 54
+17    recvfrom(12, "\3\1", 2, 0, NULL, NULL) = 2
+17    recvfrom(12, "NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 52, 0, NULL, NULL) = 52
+17    recvfrom(12, 0xffffb4003bc8, 8192, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+17    sendto(12, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 53, 0, NULL, 0) = 53
+13    recvfrom(14 <unfinished ...>
+17    sendto(12, "\4)\5READY\vSocket-Type\0\0\0\6ROUTER\10Identity\0\0\0\0", 43, 0, NULL, 0 <unfinished ...>
+13    <... recvfrom resumed>, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 53, 0, NULL, NULL) = 53
+17    <... sendto resumed>)             = 43
+13    recvfrom(14, "\4)\5READY\vSocket-Type\0\0\0\6ROUTER\10Identity\0\0\0\0", 8192, 0, NULL, NULL) = 43
+13    sendto(14, "\4.\5READY\vSocket-Type\0\0\0\6DEALER\10Identity\0\0\0\5node1\0\30\4\0\0\0\0\0\0\0\0\0\0\0\2\0\0\0\0\0\0\0\0\0\0\0", 74, 0, NULL, 0) = 74
+17    recvfrom(12, "\4.\5READY\vSocket-Type\0\0\0\6DEALER\10Identity\0\0\0\5node1\0\30\4\0\0\0\0\0\0\0\0\0\0\0\2\0\0\0\0\0\0\0\0\0\0\0", 8192, 0, NULL, NULL) = 74
+17    sendto(12, "\0\30\4\0\0\0\0\0\0\0\3\0\0\0\2\0\0\0\0\0\0\0\0\0\0\0", 26, 0, NULL, 0) = 26
+13    recvfrom(14, "\0\30\4\0\0\0\0\0\0\0\3\0\0\0\2\0\0\0\0\0\0\0\0\0\0\0", 8192, 0, NULL, NULL) = 26
+13    sendto(12, "\0\30\4\0\0\0\0\0\0\0\3\0\0\0\2\0\0\0\0\0\0\0\0\0\0\0", 26, 0, NULL, 0) = 26
+11    recvfrom(9, "\0\30\4\0\0\0\0\0\0\0\3\0\0\0\2\0\0\0\0\0\0\0\0\0\0\0", 8192, 0, NULL, NULL) = 26
+8     wait4(-1, NULL, WNOHANG, NULL)    = 0
+8     clone3({flags=CLONE_VM|CLONE_VFORK|CLONE_CLEAR_SIGHAND, exit_signal=SIGCHLD, stack=0xffffab207000, stack_size=0x9000}, 88) = -1 ENOSYS (Function not implemented)
+8     clone(child_stack=0xffffab210000, flags=CLONE_VM|CLONE_VFORK|SIGCHLD <unfinished ...>
+19    execve("/tmp/lab678/lab678", ["/tmp/lab678/lab678", "--worker", "/tmp/lab678.uAYYKx", "3", "-1"], 0xfffffc3de478 /* 3 vars */ <unfinished ...>
+8     <... clone resumed>)              = 19
+19    <... execve resumed>)             = 0
+11    socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 11
+11    connect(11, {sa_family=AF_UNIX, sun_path="/tmp/lab678.uAYYKx/n3"}, 23) = -1 ENOENT (No such file or directory)
+19    clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0xffff7edcf308, parent_tid=0xffff7edcefb0, exit_signal=0, stack=0xffff7e5c0000, stack_size=0x80e7c0, tls=0xffff7edcf600}, 88) = -1 ENOSYS (Function not implemented)
+19    clone(child_stack=0xffff7edce7c0, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[20], tls=0xffff7edcf600, child_tidptr=0xffff7edcf308) = 20
+19    clone(child_stack=0xffff7e5be7c0, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[21], tls=0xffff7e5bf600, child_tidptr=0xffff7e5bf308) = 21
+19    unlinkat(AT_FDCWD, "/tmp/lab678.uAYYKx/n3", 0) = -1 ENOENT (No such file or directory)
+19    socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 9
+19    bind(9, {sa_family=AF_UNIX, sun_path="/tmp/lab678.uAYYKx/n3"}, 23) = 0
+19    listen(9, 100)                    = 0
+19    getsockname(9, {sa_family=AF_UNIX, sun_path="/tmp/lab678.uAYYKx/n3"}, [128 => 24]) = 0
+19    clone(child_stack=0xffff7ddae7c0, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[22], tls=0xffff7ddaf600, child_tidptr=0xffff7ddaf308) = 22
+8     wait4(-1, NULL, WNOHANG, NULL)    = 0
+11    socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 11
+11    connect(11, {sa_family=AF_UNIX, sun_path="/tmp/lab678.uAYYKx/n3"}, 23) = 0
+21    accept4(9, NULL, NULL, SOCK_CLOEXEC) = 12
+21    getsockname(12 <unfinished ...>
+11    getsockopt(11, SOL_SOCKET, SO_ERROR <unfinished ...>
+21    <... getsockname resumed>, {sa_family=AF_UNIX, sun_path="/tmp/lab678.uAYYKx/n3"}, [128 => 24]) = 0
+11    <... getsockopt resumed>, [0], [4]) = 0
+21    getpeername(12, {sa_family=AF_UNIX}, [128 => 2]) = 0
+21    getpeername(12 <unfinished ...>
+11    getsockname(11 <unfinished ...>
+21    <... getpeername resumed>, {sa_family=AF_UNIX}, [128 => 2]) = 0
+11    <... getsockname resumed>, {sa_family=AF_UNIX}, [128 => 2]) = 0
+21    getsockopt(12, SOL_SOCKET, SO_PEERCRED <unfinished ...>
+11    getpeername(11 <unfinished ...>
+21    <... getsockopt resumed>, {pid=8, uid=0, gid=0}, [12]) = 0
+11    <... getpeername resumed>, {sa_family=AF_UNIX, sun_path="/tmp/lab678.uAYYKx/n3"}, [128 => 24]) = 0
+11    getsockopt(11, SOL_SOCKET, SO_PEERCRED, {pid=19, uid=0, gid=0}, [12]) = 0
+21    recvfrom(12, 0xffff78001338, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+11    recvfrom(11, 0xffffa4009588, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+21    sendto(12, "\377\0\0\0\0\0\0\0\1\177", 10, 0, NULL, 0) = 10
+11    sendto(11, "\377\0\0\0\0\0\0\0\7\177", 10, 0, NULL, 0) = 10
+21    recvfrom(12, "\377\0\0\0\0\0\0\0\7\177", 12, 0, NULL, NULL) = 10
+11    recvfrom(11, "\377\0\0\0\0\0\0\0\1\177", 12, 0, NULL, NULL) = 10
+21    recvfrom(12, 0xffff78001342, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+11    recvfrom(11 <unfinished ...>
+21    sendto(12, "\3", 1, 0, NULL, 0 <unfinished ...>
+11    <... recvfrom resumed>, 0xffffa4009592, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+21    <... sendto resumed>)             = 1
+11    sendto(11, "\3", 1, 0, NULL, 0)   = 1
+21    recvfrom(12, "\3", 2, 0, NULL, NULL) = 1
+11    recvfrom(11, "\3", 2, 0, NULL, NULL) = 1
+21    recvfrom(12, 0xffff78001343, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+11    recvfrom(11, 0xffffa4009593, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+21    sendto(12, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 53, 0, NULL, 0) = 53
+11    sendto(11, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 53, 0, NULL, 0) = 53
+21    recvfrom(12, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 53, 0, NULL, NULL) = 53
+11    recvfrom(11 <unfinished ...>
+21    recvfrom(12 <unfinished ...>
+11    <... recvfrom resumed>, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 53, 0, NULL, NULL) = 53
+21    <... recvfrom resumed>, 0xffff78003bc8, 8192, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+11    recvfrom(11 <unfinished ...>
+21    sendto(12, "\4)\5READY\vSocket-Type\0\0\0\6ROUTER\10Identity\0\0\0\0", 43, 0, NULL, 0 <unfinished ...>
+11    <... recvfrom resumed>, 0xffffa400b938, 8192, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+21    <... sendto resumed>)             = 43
+11    sendto(11, "\4/\5READY\vSocket-Type\0\0\0\6DEALER\10Identity\0\0\0\6node-1", 49, 0, NULL, 0) = 49
+21    recvfrom(12 <unfinished ...>
+11    recvfrom(11 <unfinished ...>
+21    <... recvfrom resumed>, "\4/\5READY\vSocket-Type\0\0\0\6DEALER\10Identity\0\0\0\6node-1", 8192, 0, NULL, NULL) = 49
+11    <... recvfrom resumed>, "\4)\5READY\vSocket-Type\0\0\0\6ROUTER\10Identity\0\0\0\0", 8192, 0, NULL, NULL) = 43
+11    sendto(11, "\0\30\5\0\0\0\0\0\0\0\0\0\0\0\3\0\0\0\0\0\0\0\0\0\0\0", 26, 0, NULL, 0) = 26
+21    recvfrom(12, "\0\30\5\0\0\0\0\0\0\0\0\0\0\0\3\0\0\0\0\0\0\0\0\0\0\0", 8192, 0, NULL, NULL) = 26
+21    sendto(12, "\0\30\5\0\0\0\0\0\0\0\3\0\0\0\3\0\0\0\0\0\0\0\0\0\0\0", 26, 0, NULL, 0) = 26
+11    recvfrom(11, "\0\30\5\0\0\0\0\0\0\0\3\0\0\0\3\0\0\0\0\0\0\0\0\0\0\0", 8192, 0, NULL, NULL) = 26
+8     wait4(-1, NULL, WNOHANG, NULL)    = 0
+11    sendto(9, "\0\30\6\0\0\0\0\0\0\0\0\0\0\0\2\0\0\0\0\0\0\0\0\0\0\0", 26, 0, NULL, 0) = 26
+13    recvfrom(12, "\0\30\6\0\0\0\0\0\0\0\0\0\0\0\2\0\0\0\0\0\0\0\0\0\0\0", 8192, 0, NULL, NULL) = 26
+13    sendto(14, "\0\30\6\0\0\0\0\0\0\0\0\0\0\0\2\0\0\0\0\0\0\0\0\0\0\0", 26, 0, NULL, 0) = 26
+17    recvfrom(12, "\0\30\6\0\0\0\0\0\0\0\0\0\0\0\2\0\0\0\0\0\0\0\0\0\0\0", 8192, 0, NULL, NULL) = 26
+17    sendto(12, "\0\30\6\0\0\0\0\0\0\0\3\0\0\0\2\0\0\0\0\0\0\0\0\0\0\0", 26, 0, NULL, 0) = 26
+13    recvfrom(14, "\0\30\6\0\0\0\0\0\0\0\3\0\0\0\2\0\0\0\0\0\0\0\0\0\0\0", 8192, 0, NULL, NULL) = 26
+13    sendto(12, "\0\30\6\0\0\0\0\0\0\0\3\0\0\0\2\0\0\0\0\0\0\0\0\0\0\0", 26, 0, NULL, 0) = 26
+11    recvfrom(9, "\0\30\6\0\0\0\0\0\0\0\3\0\0\0\2\0\0\0\0\0\0\0\0\0\0\0", 8192, 0, NULL, NULL) = 26
+8     wait4(-1, NULL, WNOHANG, NULL)    = 0
+8     wait4(-1, NULL, WNOHANG, NULL)    = 0
+11    sendto(9, "\0 \7\0\0\0\0\0\0\0\2\0\0\0\2\0\0\0\5\0\0\0\0\0\0\0ababaaba\0\30\10\0\0\0\0\0\0\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0", 60, 0, NULL, 0) = 60
+13    recvfrom(12, "\0 \7\0\0\0\0\0\0\0\2\0\0\0\2\0\0\0\5\0\0\0\0\0\0\0ababaaba\0\30\10\0\0\0\0\0\0\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0", 8192, 0, NULL, NULL) = 60
+13    sendto(14, "\0 \7\0\0\0\0\0\0\0\2\0\0\0\2\0\0\0\5\0\0\0\0\0\0\0ababaaba", 34, 0, NULL, 0) = 34
+17    recvfrom(12, "\0 \7\0\0\0\0\0\0\0\2\0\0\0\2\0\0\0\5\0\0\0\0\0\0\0ababaaba", 8192, 0, NULL, NULL) = 34
+13    sendto(12, "\0\30\10\0\0\0\0\0\0\0\3\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0", 26, 0, NULL, 0) = 26
+11    recvfrom(9, "\0\30\10\0\0\0\0\0\0\0\3\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0", 8192, 0, NULL, NULL) = 26
+17    sendto(12, "\0\33\7\0\0\0\0\0\0\0\3\0\0\0\2\0\0\0\5\0\0\0\0\0\0\0000;2", 29, 0, NULL, 0) = 29
+13    recvfrom(14, "\0\33\7\0\0\0\0\0\0\0\3\0\0\0\2\0\0\0\5\0\0\0\0\0\0\0000;2", 8192, 0, NULL, NULL) = 29
+13    sendto(12, "\0\33\7\0\0\0\0\0\0\0\3\0\0\0\2\0\0\0\5\0\0\0\0\0\0\0000;2", 29, 0, NULL, 0) = 29
+11    recvfrom(9, "\0\33\7\0\0\0\0\0\0\0\3\0\0\0\2\0\0\0\5\0\0\0\0\0\0\0000;2", 8192, 0, NULL, NULL) = 29
+8     wait4(-1, NULL, WNOHANG, NULL)    = 0
+8     kill(9, SIGKILL <unfinished ...>
+11    socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0 <unfinished ...>
+8     <... kill resumed>)               = 0
+8     wait4(9 <unfinished ...>
+11    <... socket resumed>)             = 13
+12    +++ killed by SIGKILL +++
+14    +++ killed by SIGKILL +++
+13    +++ killed by SIGKILL +++
+9     +++ killed by SIGKILL +++
+8     <... wait4 resumed>, NULL, 0, NULL) = 9
+17    recvfrom(12 <unfinished ...>
+8     --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_KILLED, si_pid=9, si_uid=0, si_status=SIGKILL, si_utime=1 /* 0.01 s */, si_stime=4 /* 0.04 s */} ---
+17    <... recvfrom resumed>, "", 8192, 0, NULL, NULL) = 0
+8     unlinkat(AT_FDCWD, "/tmp/lab678.uAYYKx/n1", 0) = 0
+11    connect(13, {sa_family=AF_UNIX, sun_path="/tmp/lab678.uAYYKx/n2"}, 23) = 0
+8     wait4(-1, NULL, WNOHANG, NULL)    = 0
+11    getsockopt(13, SOL_SOCKET, SO_ERROR, [0], [4]) = 0
+11    getsockname(13, {sa_family=AF_UNIX}, [128 => 2]) = 0
+11    getpeername(13, {sa_family=AF_UNIX, sun_path="/tmp/lab678.uAYYKx/n2"}, [128 => 24]) = 0
+11    getsockopt(13, SOL_SOCKET, SO_PEERCRED, {pid=15, uid=0, gid=0}, [12]) = 0
+17    accept4(9, NULL, NULL, SOCK_CLOEXEC) = 12
+17    getsockname(12, {sa_family=AF_UNIX, sun_path="/tmp/lab678.uAYYKx/n2"}, [128 => 24]) = 0
+11    recvfrom(13 <unfinished ...>
+17    getpeername(12 <unfinished ...>
+11    <... recvfrom resumed>, 0xffffa4011398, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+17    <... getpeername resumed>, {sa_family=AF_UNIX}, [128 => 2]) = 0
+17    getpeername(12, {sa_family=AF_UNIX}, [128 => 2]) = 0
+17    getsockopt(12, SOL_SOCKET, SO_PEERCRED, {pid=8, uid=0, gid=0}, [12]) = 0
+11    recvfrom(9, "", 8192, 0, NULL, NULL) = 0
+11    sendto(13, "\377\0\0\0\0\0\0\0\7\177", 10, 0, NULL, 0) = 10
+17    recvfrom(12, "\377\0\0\0\0\0\0\0\7\177", 12, 0, NULL, NULL) = 10
+17    recvfrom(12, 0xffffb4001342, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+17    sendto(12, "\377\0\0\0\0\0\0\0\1\177\3", 11, 0, NULL, 0) = 11
+11    recvfrom(13, "\377\0\0\0\0\0\0\0\1\177\3", 12, 0, NULL, NULL) = 11
+11    recvfrom(13, 0xffffa40113a3, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+11    sendto(13, "\3\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 54, 0, NULL, 0) = 54
+17    recvfrom(12, "\3\1", 2, 0, NULL, NULL) = 2
+17    recvfrom(12, "NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 52, 0, NULL, NULL) = 52
+17    recvfrom(12, 0xffffb4003bc8, 8192, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+17    sendto(12, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 53, 0, NULL, 0) = 53
+11    recvfrom(13 <unfinished ...>
+17    sendto(12, "\4)\5READY\vSocket-Type\0\0\0\6ROUTER\10Identity\0\0\0\0", 43, 0, NULL, 0 <unfinished ...>
+11    <... recvfrom resumed>, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 53, 0, NULL, NULL) = 53
+17    <... sendto resumed>)             = 43
+11    recvfrom(13, "\4)\5READY\vSocket-Type\0\0\0\6ROUTER\10Identity\0\0\0\0", 8192, 0, NULL, NULL) = 43
+11    sendto(13, "\4/\5READY\vSocket-Type\0\0\0\6DEALER\10Identity\0\0\0\6node-1\0\30\t\0\0\0\0\0\0\0\0\0\0\0\2\0\0\0\0\0\0\0\0\0\0\0", 75, 0, NULL, 0) = 75
+17    recvfrom(12, "\4/\5READY\vSocket-Type\0\0\0\6DEALER\10Identity\0\0\0\6node-1\0\30\t\0\0\0\0\0\0\0\0\0\0\0\2\0\0\0\0\0\0\0\0\0\0\0", 8192, 0, NULL, NULL) = 75
+17    sendto(12, "\0\30\t\0\0\0\0\0\0\0\3\0\0\0\2\0\0\0\0\0\0\0\0\0\0\0", 26, 0, NULL, 0) = 26
+11    recvfrom(13, "\0\30\t\0\0\0\0\0\0\0\3\0\0\0\2\0\0\0\0\0\0\0\0\0\0\0", 8192, 0, NULL, NULL) = 26
+8     wait4(-1, NULL, WNOHANG, NULL)    = 0
+11    sendto(11, "\0\30\n\0\0\0\0\0\0\0\0\0\0\0\3\0\0\0\0\0\0\0\0\0\0\0", 26, 0, NULL, 0) = 26
+21    recvfrom(12, "\0\30\n\0\0\0\0\0\0\0\0\0\0\0\3\0\0\0\0\0\0\0\0\0\0\0", 8192, 0, NULL, NULL) = 26
+21    sendto(12, "\0\30\n\0\0\0\0\0\0\0\3\0\0\0\3\0\0\0\0\0\0\0\0\0\0\0", 26, 0, NULL, 0) = 26
+11    recvfrom(11, "\0\30\n\0\0\0\0\0\0\0\3\0\0\0\3\0\0\0\0\0\0\0\0\0\0\0", 8192, 0, NULL, NULL) = 26
+8     wait4(-1, NULL, WNOHANG, NULL)    = 0
+8     clone3({flags=CLONE_VM|CLONE_VFORK|CLONE_CLEAR_SIGHAND, exit_signal=SIGCHLD, stack=0xffffab207000, stack_size=0x9000}, 88) = -1 ENOSYS (Function not implemented)
+8     clone(child_stack=0xffffab210000, flags=CLONE_VM|CLONE_VFORK|SIGCHLD <unfinished ...>
+23    execve("/tmp/lab678/lab678", ["/tmp/lab678/lab678", "--worker", "/tmp/lab678.uAYYKx", "1", "-1"], 0xfffffc3de478 /* 3 vars */ <unfinished ...>
+8     <... clone resumed>)              = 23
+23    <... execve resumed>)             = 0
+11    socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 9
+11    connect(9, {sa_family=AF_UNIX, sun_path="/tmp/lab678.uAYYKx/n1"}, 23) = -1 ENOENT (No such file or directory)
+23    clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0xffff89f4f308, parent_tid=0xffff89f4efb0, exit_signal=0, stack=0xffff89740000, stack_size=0x80e7c0, tls=0xffff89f4f600}, 88) = -1 ENOSYS (Function not implemented)
+23    clone(child_stack=0xffff89f4e7c0, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[24], tls=0xffff89f4f600, child_tidptr=0xffff89f4f308) = 24
+23    clone(child_stack=0xffff8973e7c0, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[25], tls=0xffff8973f600, child_tidptr=0xffff8973f308) = 25
+23    unlinkat(AT_FDCWD, "/tmp/lab678.uAYYKx/n1", 0) = -1 ENOENT (No such file or directory)
+23    socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 9
+23    bind(9, {sa_family=AF_UNIX, sun_path="/tmp/lab678.uAYYKx/n1"}, 23) = 0
+23    listen(9, 100)                    = 0
+23    getsockname(9, {sa_family=AF_UNIX, sun_path="/tmp/lab678.uAYYKx/n1"}, [128 => 24]) = 0
+23    clone(child_stack=0xffff88f2e7c0, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[26], tls=0xffff88f2f600, child_tidptr=0xffff88f2f308) = 26
+8     wait4(-1, NULL, WNOHANG, NULL)    = 0
+11    socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 9
+11    connect(9, {sa_family=AF_UNIX, sun_path="/tmp/lab678.uAYYKx/n1"}, 23) = 0
+25    accept4(9, NULL, NULL, SOCK_CLOEXEC) = 12
+11    getsockopt(9, SOL_SOCKET, SO_ERROR <unfinished ...>
+25    getsockname(12 <unfinished ...>
+11    <... getsockopt resumed>, [0], [4]) = 0
+25    <... getsockname resumed>, {sa_family=AF_UNIX, sun_path="/tmp/lab678.uAYYKx/n1"}, [128 => 24]) = 0
+25    getpeername(12, {sa_family=AF_UNIX}, [128 => 2]) = 0
+11    getsockname(9 <unfinished ...>
+25    getpeername(12 <unfinished ...>
+11    <... getsockname resumed>, {sa_family=AF_UNIX}, [128 => 2]) = 0
+25    <... getpeername resumed>, {sa_family=AF_UNIX}, [128 => 2]) = 0
+11    getpeername(9 <unfinished ...>
+25    getsockopt(12, SOL_SOCKET, SO_PEERCRED <unfinished ...>
+11    <... getpeername resumed>, {sa_family=AF_UNIX, sun_path="/tmp/lab678.uAYYKx/n1"}, [128 => 24]) = 0
+25    <... getsockopt resumed>, {pid=8, uid=0, gid=0}, [12]) = 0
+11    getsockopt(9, SOL_SOCKET, SO_PEERCRED, {pid=23, uid=0, gid=0}, [12]) = 0
+25    recvfrom(12, 0xffff84001338, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+11    recvfrom(9, 0xffffa40019d8, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+25    sendto(12, "\377\0\0\0\0\0\0\0\1\177", 10, 0, NULL, 0) = 10
+11    sendto(9, "\377\0\0\0\0\0\0\0\7\177", 10, 0, NULL, 0) = 10
+25    recvfrom(12, "\377\0\0\0\0\0\0\0\7\177", 12, 0, NULL, NULL) = 10
+11    recvfrom(9, "\377\0\0\0\0\0\0\0\1\177", 12, 0, NULL, NULL) = 10
+25    recvfrom(12, 0xffff84001342, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+11    recvfrom(9, 0xffffa40019e2, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+25    sendto(12, "\3", 1, 0, NULL, 0)   = 1
+11    sendto(9, "\3", 1, 0, NULL, 0)    = 1
+25    recvfrom(12, "\3", 2, 0, NULL, NULL) = 1
+11    recvfrom(9, "\3", 2, 0, NULL, NULL) = 1
+25    recvfrom(12, 0xffff84001343, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+11    recvfrom(9, 0xffffa40019e3, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+25    sendto(12, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 53, 0, NULL, 0) = 53
+11    sendto(9, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 53, 0, NULL, 0) = 53
+25    recvfrom(12, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 53, 0, NULL, NULL) = 53
+11    recvfrom(9, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 53, 0, NULL, NULL) = 53
+25    recvfrom(12, 0xffff84003bc8, 8192, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+11    recvfrom(9 <unfinished ...>
+25    sendto(12, "\4)\5READY\vSocket-Type\0\0\0\6ROUTER\10Identity\0\0\0\0", 43, 0, NULL, 0 <unfinished ...>
+11    <... recvfrom resumed>, 0xffffa4013448, 8192, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+25    <... sendto resumed>)             = 43
+11    sendto(9, "\4/\5READY\vSocket-Type\0\0\0\6DEALER\10Identity\0\0\0\6node-1", 49, 0, NULL, 0) = 49
+11    recvfrom(9, "\4)\5READY\vSocket-Type\0\0\0\6ROUTER\10Identity\0\0\0\0", 8192, 0, NULL, NULL) = 43
+25    recvfrom(12, "\4/\5READY\vSocket-Type\0\0\0\6DEALER\10Identity\0\0\0\6node-1", 8192, 0, NULL, NULL) = 49
+11    sendto(9, "\0\30\v\0\0\0\0\0\0\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0", 26, 0, NULL, 0) = 26
+25    recvfrom(12, "\0\30\v\0\0\0\0\0\0\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0", 8192, 0, NULL, NULL) = 26
+25    sendto(12, "\0\30\v\0\0\0\0\0\0\0\3\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0", 26, 0, NULL, 0) = 26
+11    recvfrom(9, "\0\30\v\0\0\0\0\0\0\0\3\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0", 8192, 0, NULL, NULL) = 26
+8     wait4(-1, NULL, WNOHANG, NULL)    = 0
+11    sendto(9, "\0\30\f\0\0\0\0\0\0\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0", 26, 0, NULL, 0) = 26
+25    recvfrom(12, "\0\30\f\0\0\0\0\0\0\0\0\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0", 8192, 0, NULL, NULL) = 26
+25    sendto(12, "\0\30\f\0\0\0\0\0\0\0\3\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0", 26, 0, NULL, 0) = 26
+11    recvfrom(9, "\0\30\f\0\0\0\0\0\0\0\3\0\0\0\1\0\0\0\0\0\0\0\0\0\0\0", 8192, 0, NULL, NULL) = 26
+8     kill(23, SIGKILL)                 = 0
+8     wait4(23 <unfinished ...>
+26    +++ killed by SIGKILL +++
+25    +++ killed by SIGKILL +++
+24    +++ killed by SIGKILL +++
+23    +++ killed by SIGKILL +++
+8     <... wait4 resumed>, NULL, 0, NULL) = 23
+11    recvfrom(9 <unfinished ...>
+8     --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_KILLED, si_pid=23, si_uid=0, si_status=SIGKILL, si_utime=0, si_stime=2 /* 0.02 s */} ---
+11    <... recvfrom resumed>, "", 8192, 0, NULL, NULL) = 0
+8     unlinkat(AT_FDCWD, "/tmp/lab678.uAYYKx/n1", 0) = 0
+8     kill(19, SIGKILL)                 = 0
+8     wait4(19 <unfinished ...>
+21    +++ killed by SIGKILL +++
+20    +++ killed by SIGKILL +++
+22    +++ killed by SIGKILL +++
+19    +++ killed by SIGKILL +++
+8     <... wait4 resumed>, NULL, 0, NULL) = 19
+8     --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_KILLED, si_pid=19, si_uid=0, si_status=SIGKILL, si_utime=0, si_stime=4 /* 0.04 s */} ---
+8     unlinkat(AT_FDCWD, "/tmp/lab678.uAYYKx/n3", 0) = 0
+8     kill(15, SIGKILL)                 = 0
+8     wait4(15 <unfinished ...>
+16    +++ killed by SIGKILL +++
+11    recvfrom(11 <unfinished ...>
+18    +++ killed by SIGKILL +++
+17    +++ killed by SIGKILL +++
+15    +++ killed by SIGKILL +++
+11    <... recvfrom resumed>, "", 8192, 0, NULL, NULL) = 0
+8     <... wait4 resumed>, NULL, 0, NULL) = 15
+8     --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_KILLED, si_pid=15, si_uid=0, si_status=SIGKILL, si_utime=1 /* 0.01 s */, si_stime=6 /* 0.06 s */} ---
+8     unlinkat(AT_FDCWD, "/tmp/lab678.uAYYKx/n2", 0) = 0
+11    recvfrom(13, "", 8192, 0, NULL, NULL) = 0
+10    exit(0)                           = ?
+10    +++ exited with 0 +++
+11    exit(0)                           = ?
+11    +++ exited with 0 +++
+8     unlinkat(AT_FDCWD, "/tmp/lab678.uAYYKx", AT_REMOVEDIR) = 0
+8     exit_group(0)                     = ?
+8     +++ exited with 0 +++

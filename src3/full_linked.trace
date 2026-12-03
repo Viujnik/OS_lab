@@ -1,0 +1,71 @@
+execve("./lab5_linked", ["./lab5_linked"], 0xffffeb6e0850 /* 8 vars */) = 0
+brk(NULL)                               = 0xaaaadd13a000
+mmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0xffff8df10000
+readlinkat(AT_FDCWD, "/proc/self/exe", "/app/lab5_linked", 4096) = 16
+faccessat(AT_FDCWD, "/etc/ld.so.preload", R_OK) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/app/liblab5_impl1.so", O_RDONLY|O_CLOEXEC) = 3
+read(3, "\177ELF\2\1\1\0\0\0\0\0\0\0\0\0\3\0\267\0\1\0\0\0\0\0\0\0\0\0\0\0"..., 832) = 832
+fstat(3, {st_mode=S_IFREG|0755, st_size=69712, ...}) = 0
+mmap(NULL, 196656, PROT_NONE, MAP_PRIVATE|MAP_ANONYMOUS|MAP_DENYWRITE, -1, 0) = 0xffff8dea9000
+mmap(0xffff8deb0000, 131120, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0) = 0xffff8deb0000
+munmap(0xffff8dea9000, 28672)           = 0
+munmap(0xffff8ded1000, 32816)           = 0
+mprotect(0xffff8deb1000, 122880, PROT_NONE) = 0
+mmap(0xffff8decf000, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0xf000) = 0xffff8decf000
+close(3)                                = 0
+openat(AT_FDCWD, "/app/libc.so.6", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3
+fstat(3, {st_mode=S_IFREG|0644, st_size=6587, ...}) = 0
+mmap(NULL, 6587, PROT_READ, MAP_PRIVATE, 3, 0) = 0xffff8df0e000
+close(3)                                = 0
+openat(AT_FDCWD, "/usr/lib/aarch64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 3
+read(3, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0\267\0\1\0\0\0\3101\2\0\0\0\0\0"..., 832) = 832
+fstat(3, {st_mode=S_IFREG|0755, st_size=1788240, ...}) = 0
+mmap(NULL, 1957440, PROT_NONE, MAP_PRIVATE|MAP_ANONYMOUS|MAP_DENYWRITE, -1, 0) = 0xffff8dcd2000
+mmap(0xffff8dce0000, 1891904, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0) = 0xffff8dce0000
+munmap(0xffff8dcd2000, 57344)           = 0
+munmap(0xffff8deae000, 7744)            = 0
+mprotect(0xffff8de89000, 81920, PROT_NONE) = 0
+mmap(0xffff8de9d000, 20480, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x1ad000) = 0xffff8de9d000
+mmap(0xffff8dea2000, 48704, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_ANONYMOUS, -1, 0) = 0xffff8dea2000
+close(3)                                = 0
+openat(AT_FDCWD, "/usr/lib/aarch64-linux-gnu/libm.so.6", O_RDONLY|O_CLOEXEC) = 3
+read(3, "\177ELF\2\1\1\0\0\0\0\0\0\0\0\0\3\0\267\0\1\0\0\0\0\0\0\0\0\0\0\0"..., 832) = 832
+fstat(3, {st_mode=S_IFREG|0644, st_size=723144, ...}) = 0
+mmap(NULL, 851992, PROT_NONE, MAP_PRIVATE|MAP_ANONYMOUS|MAP_DENYWRITE, -1, 0) = 0xffff8dc0f000
+mmap(0xffff8dc10000, 786456, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0) = 0xffff8dc10000
+munmap(0xffff8dc0f000, 4096)            = 0
+munmap(0xffff8dcd1000, 57368)           = 0
+mprotect(0xffff8dcbf000, 65536, PROT_NONE) = 0
+mmap(0xffff8dccf000, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0xaf000) = 0xffff8dccf000
+close(3)                                = 0
+mmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0xffff8df0c000
+set_tid_address(0xffff8df0c448)         = 11
+set_robust_list(0xffff8df0c100, 24)     = 0
+rseq(0xffff8df0c800, 0x21, 0, 0xd428bc00) = 0
+mprotect(0xffff8de9d000, 12288, PROT_READ) = 0
+mprotect(0xffff8dccf000, 4096, PROT_READ) = 0
+mprotect(0xffff8decf000, 4096, PROT_READ) = 0
+mprotect(0xaaaad5a6f000, 4096, PROT_READ) = 0
+mprotect(0xffff8df18000, 8192, PROT_READ) = 0
+prlimit64(0, RLIMIT_STACK, NULL, {rlim_cur=8192*1024, rlim_max=RLIM64_INFINITY}) = 0
+getrandom("\xae\xd9\xda\x48\xd4\x0b\xa4\x38", 8, GRND_NONBLOCK) = 8
+munmap(0xffff8df0e000, 6587)            = 0
+brk(NULL)                               = 0xaaaadd13a000
+brk(0xaaaadd200000)                     = 0xaaaadd200000
+fstat(0, {st_mode=S_IFIFO|0600, st_size=0, ...}) = 0
+read(0, "1 10\n2 10\n0\n1 10\n2 10\n0 5\n1 -5\n9"..., 4096) = 40
+fstat(1, {st_mode=S_IFCHR|0666, st_rdev=makedev(0x1, 0x3), ...}) = 0
+ioctl(1, TCGETS2, 0xfffff0c461c8)       = -1 ENOTTY (Inappropriate ioctl for device)
+write(1, "3.0418396\n", 10)             = 10
+write(1, "2.59374237\n", 11)            = 11
+write(2, "\320\236\321\210\320\270\320\261\320\272\320\260: \320\272\320\276\320\274\320\260\320\275\320\264\320\260 0 \321"..., 76) = 76
+write(1, "3.0418396\n", 10)             = 10
+write(1, "2.59374237\n", 11)            = 11
+write(2, "\320\236\321\210\320\270\320\261\320\272\320\260: \320\272\320\276\320\274\320\260\320\275\320\264\320\260 0 \320"..., 77) = 77
+write(2, "\320\236\321\210\320\270\320\261\320\272\320\260: \320\275\321\203\320\266\320\275\320\276 \320\276\320\264\320\275\320"..., 86) = 86
+write(2, "\320\236\321\210\320\270\320\261\320\272\320\260: \320\276\320\266\320\270\320\264\320\260\320\265\321\202\321\201\321\217"..., 63) = 63
+write(1, "3.13159299\n", 11)            = 11
+read(0, "", 4096)                       = 0
+exit_group(0)                           = ?
++++ exited with 0 +++
