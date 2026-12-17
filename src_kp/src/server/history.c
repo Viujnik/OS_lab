@@ -35,8 +35,8 @@ static int get_history_file_size(int fd, off_t *size) {
         return EINVAL;
     }
 
-    if (info.st_size < 0 ||
-        info.st_size % (off_t)sizeof(HistoryRecord) != 0) {
+    if (info.st_size<0 ||
+                     info.st_size % (off_t) sizeof(HistoryRecord) != 0) {
         return EPROTO;
     }
 
@@ -76,7 +76,7 @@ int history_open(History *history, const char *path) {
 
 // Записывает все байты записи, учитывая частичную запись и EINTR
 static int write_history_record(int fd, const HistoryRecord *record) {
-    const unsigned char *bytes = (const unsigned char *)record;
+    const unsigned char *bytes = (const unsigned char *) record;
     size_t written = 0;
 
     while (written < sizeof(*record)) {
@@ -98,7 +98,7 @@ static int write_history_record(int fd, const HistoryRecord *record) {
             return EIO;
         }
 
-        written += (size_t)result;
+        written += (size_t) result;
     }
 
     return 0;
@@ -159,9 +159,9 @@ int history_append_message(History *history,
     memset(&record, 0, sizeof(record));
 
     record.message_id =
-        (uint64_t)(original_size / (off_t)sizeof(record)) + 1;
+            (uint64_t)(original_size / (off_t) sizeof(record)) + 1;
 
-    record.timestamp = (int64_t)now.tv_sec;
+    record.timestamp = (int64_t) now.tv_sec;
 
     memcpy(record.sender_login,
            sender_login,
@@ -193,7 +193,7 @@ int history_append_message(History *history,
 static int read_history_record(int fd,
                                off_t offset,
                                HistoryRecord *record) {
-    unsigned char *bytes = (unsigned char *)record;
+    unsigned char *bytes = (unsigned char *) record;
     size_t received = 0;
 
     while (received < sizeof(*record)) {
@@ -201,7 +201,7 @@ static int read_history_record(int fd,
             fd,
             bytes + received,
             sizeof(*record) - received,
-            offset + (off_t)received
+            offset + (off_t) received
         );
 
         if (result == -1) {
@@ -216,12 +216,12 @@ static int read_history_record(int fd,
             return EPROTO;
         }
 
-        received += (size_t)result;
+        received += (size_t) result;
     }
 
     // Не используем повреждённые записи как C-строки
     uint64_t expected_id =
-        (uint64_t)(offset / (off_t)sizeof(*record)) + 1;
+            (uint64_t)(offset / (off_t) sizeof(*record)) + 1;
 
     if (record->message_id != expected_id ||
         validate_nonempty_string(record->sender_login,
@@ -241,11 +241,11 @@ static bool record_belongs_to_dialog(const HistoryRecord *record,
                                      const char *user_login,
                                      const char *peer_login) {
     return
-        (strcmp(record->sender_login, user_login) == 0 &&
-         strcmp(record->recipient_login, peer_login) == 0)
-        ||
-        (strcmp(record->sender_login, peer_login) == 0 &&
-         strcmp(record->recipient_login, user_login) == 0);
+            (strcmp(record->sender_login, user_login) == 0 &&
+             strcmp(record->recipient_login, peer_login) == 0)
+            ||
+            (strcmp(record->sender_login, peer_login) == 0 &&
+             strcmp(record->recipient_login, user_login) == 0);
 }
 
 // Общий обход истории: query == NULL означает отсутствие текстового фильтра
@@ -299,10 +299,7 @@ static int scan_dialog_records(History *history,
         return result;
     }
 
-    for (off_t offset = 0;
-         offset < file_size;
-         offset += (off_t)sizeof(HistoryRecord)) {
-
+    for (off_t offset = 0; offset < file_size; offset += (off_t) sizeof(HistoryRecord)) {
         HistoryRecord record;
 
         result = read_history_record(
@@ -377,7 +374,7 @@ int history_close(History *history) {
     }
 
     int fd = history->fd;
-    *history = (History)HISTORY_INITIALIZER;
+    *history = (History) HISTORY_INITIALIZER;
 
     if (close(fd) == -1) {
         return errno;

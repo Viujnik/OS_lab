@@ -164,6 +164,7 @@ static int send_command_response(
 }
 
 // Проверяет логин и регистрирует зарезервированное подключение
+// Поток сервера — проверяет CMD_LOGIN, переводит RESERVED в ACTIVE и отвечает клиенту
 static int register_client(Server *server, const Message *request) {
     SharedMemory *shared = server->mapping.data;
 
@@ -310,6 +311,7 @@ static int disconnect_client(
 }
 
 // Сохраняет личное сообщение и доставляет его получателю
+// Поток сервера — сохраняет сообщение, ставит событие получателю и подтверждает отправку
 static int deliver_private_message(
     Server *server,
     const Message *request,
@@ -409,6 +411,7 @@ static int send_history_record_to_client(
 }
 
 // Передаёт клиенту всю переписку или результаты поиска
+// Поток сервера — передаёт записи истории по одной и завершает ответ через RESP_HISTORY_END
 static int send_dialog_history(
     Server *server,
     const Message *request,
@@ -517,6 +520,7 @@ static int send_connected_users(
 }
 
 // Проверяет адрес отправителя и направляет команду в нужную функцию
+// Поток сервера - сверяет адрес запроса и выбирает обработчик CMD_*
 static int dispatch_client_command(
     Server *server,
     const Message *request
@@ -590,6 +594,7 @@ int server_start(Server *server, const char *history_path) {
     return result;
 }
 
+// Поток сервера — извлекает запросы из requests и обрабатывает их последовательно
 int server_run(
     Server *server,
     const volatile sig_atomic_t *stop_requested
@@ -642,6 +647,7 @@ int server_run(
     return 0;
 }
 
+// Поток сервера — сбрасывает running и уведомляет подключённых клиентов
 int server_stop(Server *server) {
     if (server == NULL) {
         return EINVAL;

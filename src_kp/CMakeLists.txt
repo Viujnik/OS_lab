@@ -28,3 +28,6 @@ target_link_libraries(server PRIVATE chat_ipc)
 add_library(chat_client STATIC src/client/client.c)
 target_include_directories(chat_client PUBLIC src/client)
 target_link_libraries(chat_client PUBLIC chat_ipc)
+
+add_executable(client src/client/main.c)
+target_link_libraries(client PRIVATE chat_client)

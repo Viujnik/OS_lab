@@ -61,7 +61,7 @@ int message_queue_init(MessageQueue *queue) {
     return 0;
 }
 
-// Получает одно разрешение При EINTR повторяет ожидание,
+// Получает одно разрешение. При EINTR повторяет ожидание,
 // не увеличивая первоначальный срок ожидания
 static int wait_for_semaphore_permission(
     sem_t *semaphore,

@@ -8,4 +8,4 @@ COPY . .
 RUN cmake -S . -B /opt/chat-build && cmake --build /opt/chat-build
 
 ENV PATH="/opt/chat-build:${PATH}"
-CMD ["server"]
+CMD ["stdbuf", "-oL", "server"]

@@ -13,6 +13,7 @@
 #define CLIENT_RESPONSE_TIMEOUT_SEC 10
 
 // Резервирует слот и выдаёт новый идентификатор подключения
+// Поток чтения консоли и отправки запросов - резервирует слот и запоминает client_id и session_id
 static int reserve_client_slot(Client *client) {
     SharedMemory *shared = client->mapping.data;
 
@@ -139,6 +140,7 @@ static void print_chat_message(const Message *message) {
 }
 
 // Передаёт результат команды ожидающему основному потоку
+// Поток приёма - сверяет request_id, обновляет состояние ответа и будит основной поток
 static int record_command_response(
     Client *client,
     const Message *message
@@ -203,6 +205,7 @@ static int record_command_response(
 }
 
 // Цикл единственного читателя клиентской входящей очереди
+// Поток приёма - читает только inbox своего слота, разделяет события и ответы
 static int receive_client_messages(Client *client) {
     SharedMemory *shared = client->mapping.data;
 
@@ -282,6 +285,7 @@ static int receive_client_messages(Client *client) {
 }
 
 // Точка входа pthread: публикует причину завершения потока
+// Поток приёма - вход pthread, при выходе выставляет receiver_stopped и receiver_error
 static void *client_receiver_thread(void *argument) {
     Client *client = argument;
 
@@ -303,8 +307,9 @@ static void *client_receiver_thread(void *argument) {
     return NULL;
 }
 
-// Ждёт конечного ответа Каждая запись истории продлевает ожидание
+// Ждёт конечного ответа. Каждая запись истории продлевает ожидание
 // Вызывается с захваченным response_mutex
+// Поток чтения консоли и отправки запросов - ждёт итог на response_changed, при ожидании отпускает response_mutex
 static int wait_for_command_response(Client *client) {
     struct timespec deadline;
 
@@ -358,6 +363,7 @@ static int wait_for_command_response(Client *client) {
 }
 
 // Назначает идентификатор, отправляет команду и ждёт её результата
+// Поток чтения консоли и отправки запросов - ставит pending_request_id до записи в requests и затем ждёт ответ
 static int send_request_and_wait(
     Client *client,
     Message *request
@@ -428,6 +434,7 @@ static int send_request_and_wait(
 
 // Освобождает ресурсы подключения, в том числе при отказе регистрации
 // Локальные мьютекс и условная переменная уже инициализированы
+// Поток чтения консоли и отправки запросов - запрашивает остановку, ждёт pthread_join, затем освобождает слот и память
 static int close_client_connection(Client *client) {
     if (client->receiver_started) {
         int result = pthread_mutex_lock(
@@ -498,6 +505,7 @@ static int close_client_connection(Client *client) {
     return first_error;
 }
 
+// Поток чтения консоли и отправки запросов - подключает память, резервирует слот, запускает приём и отправляет CMD_LOGIN
 int client_connect(Client *client, const char *login) {
     if (client == NULL ||
         client->mapping.fd != -1 ||
@@ -661,6 +669,7 @@ int client_is_running(Client *client, bool *running) {
     return result != 0 ? result : receiver_error;
 }
 
+// Поток чтения консоли и отправки запросов - при работающем соединении отправляет CMD_LOGOUT, затем освобождает ресурсы
 int client_disconnect(Client *client) {
     if (client == NULL || !client->receiver_started) {
         return EINVAL;

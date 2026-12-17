@@ -399,7 +399,7 @@ int shared_memory_destroy(SharedMemoryMapping *mapping) {
     }
 
     // Удаляем имя до уничтожения ресурсов, чтобы новые клиенты
-    // не могли открыть объект При ошибке сохраняем его для повтора
+    // не могли открыть объект. При ошибке сохраняем его для повтора
     if (shm_unlink(CHAT_SHARED_MEMORY_NAME) == -1) {
         result = errno;
         goto unlock_server_fd;

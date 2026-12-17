@@ -35,6 +35,7 @@ static int install_shutdown_signal_handlers(void) {
     return 0;
 }
 
+// Поток сервера — открывает историю и общую память, запускает цикл, координирует остановку
 int main(void) {
     int result = install_shutdown_signal_handlers();
 
