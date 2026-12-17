@@ -8,7 +8,7 @@
 #include "message_queue.h"
 
 // Увеличивается при несовместимом изменении структуры общей памяти
-#define CHAT_SHARED_MEMORY_LAYOUT_VERSION 1u
+#define CHAT_SHARED_MEMORY_LAYOUT_VERSION 2u
 
 // Состояния клиентского слота
 typedef enum {
@@ -75,6 +75,18 @@ int shared_memory_create(SharedMemoryMapping *mapping);
 // Проверяет размер, версию и готовность сервера
 // Вызывается клиентом до регистрации логина
 int shared_memory_attach(SharedMemoryMapping *mapping);
+
+// Восстанавливаемый захват межпроцессного мьютекса реестра
+int shared_memory_lock_registry(SharedMemory *shared);
+
+// Под мьютексом реестра клиент занимает блокировку своего слота до close(fd)
+int shared_memory_claim_client_slot(SharedMemoryMapping *mapping, size_t index);
+
+// Под мьютексом реестра и блокировкой слота очищает оставшиеся сообщения
+int shared_memory_clear_client_slot(ClientSlot *slot);
+
+// Сервер освобождает слоты, чьи процессы уже закрыли дескриптор
+int shared_memory_reap_clients(SharedMemoryMapping *mapping);
 
 // Безопасно читает состояние сервера под мьютексом реестра
 int shared_memory_is_running(SharedMemory *shared,

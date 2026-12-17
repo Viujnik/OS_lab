@@ -70,7 +70,7 @@ static int try_send_message_to_client(
         return EINVAL;
     }
 
-    int result = pthread_mutex_lock(&shared->registry_mutex);
+    int result = shared_memory_lock_registry(shared);
 
     if (result != 0) {
         return result;
@@ -168,7 +168,7 @@ static int send_command_response(
 static int register_client(Server *server, const Message *request) {
     SharedMemory *shared = server->mapping.data;
 
-    int result = pthread_mutex_lock(&shared->registry_mutex);
+    int result = shared_memory_lock_registry(shared);
 
     if (result != 0) {
         return result;
@@ -228,7 +228,7 @@ static int get_registered_client_login(
 ) {
     SharedMemory *shared = server->mapping.data;
 
-    int result = pthread_mutex_lock(&shared->registry_mutex);
+    int result = shared_memory_lock_registry(shared);
 
     if (result != 0) {
         return result;
@@ -254,7 +254,7 @@ static int find_connected_client_by_login(
 ) {
     SharedMemory *shared = server->mapping.data;
 
-    int result = pthread_mutex_lock(&shared->registry_mutex);
+    int result = shared_memory_lock_registry(shared);
 
     if (result != 0) {
         return result;
@@ -283,7 +283,7 @@ static int disconnect_client(
 ) {
     SharedMemory *shared = server->mapping.data;
 
-    int result = pthread_mutex_lock(&shared->registry_mutex);
+    int result = shared_memory_lock_registry(shared);
 
     if (result != 0) {
         return result;
@@ -481,7 +481,7 @@ static int send_connected_users(
     char logins[CHAT_MAX_CLIENTS][CHAT_MAX_LOGIN_BYTES + 1];
     size_t count = 0;
 
-    int result = pthread_mutex_lock(&shared->registry_mutex);
+    int result = shared_memory_lock_registry(shared);
 
     if (result != 0) {
         return result;
@@ -616,13 +616,19 @@ int server_run(
             SERVER_QUEUE_WAIT_MS
         );
 
-        // Отсутствие запросов не является ошибкой сервера
-        if (result == ETIMEDOUT) {
-            continue;
+        if (result != 0 && result != ETIMEDOUT) {
+            return result;
         }
 
-        if (result != 0) {
-            return result;
+        // Проверяем отключённые процессы даже при пустой очереди запросов
+        int reap_result = shared_memory_reap_clients(&server->mapping);
+
+        if (reap_result != 0) {
+            return reap_result;
+        }
+
+        if (result == ETIMEDOUT) {
+            continue;
         }
 
         result = dispatch_client_command(server, &request);
@@ -662,7 +668,7 @@ int server_stop(Server *server) {
 
     SharedMemory *shared = server->mapping.data;
 
-    result = pthread_mutex_lock(&shared->registry_mutex);
+    result = shared_memory_lock_registry(shared);
 
     if (result != 0) {
         return result;

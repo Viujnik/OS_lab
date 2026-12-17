@@ -17,7 +17,7 @@
 static int reserve_client_slot(Client *client) {
     SharedMemory *shared = client->mapping.data;
 
-    int result = pthread_mutex_lock(&shared->registry_mutex);
+    int result = shared_memory_lock_registry(shared);
 
     if (result != 0) {
         return result;
@@ -33,8 +33,22 @@ static int reserve_client_slot(Client *client) {
         for (size_t i = 0; i < CHAT_MAX_CLIENTS; i++) {
             ClientSlot *slot = &shared->clients[i];
 
-            if (slot->state != CLIENT_SLOT_FREE) {
+            int claim = shared_memory_claim_client_slot(&client->mapping, i);
+
+            if (claim == EBUSY) {
                 continue;
+            }
+
+            if (claim != 0) {
+                result = claim;
+                break;
+            }
+
+            // Если прежний процесс погиб, его блокировка уже снята ядром
+            result = shared_memory_clear_client_slot(slot);
+
+            if (result != 0) {
+                break;
             }
 
             slot->pid = getpid();
@@ -61,7 +75,7 @@ static int reserve_client_slot(Client *client) {
 static int release_client_slot(Client *client) {
     SharedMemory *shared = client->mapping.data;
 
-    int result = pthread_mutex_lock(&shared->registry_mutex);
+    int result = shared_memory_lock_registry(shared);
 
     if (result != 0) {
         return result;
@@ -73,28 +87,8 @@ static int release_client_slot(Client *client) {
         slot->state == CLIENT_SLOT_FREE) {
         result = ESTALE;
     } else {
-        slot->state = CLIENT_SLOT_CLOSING;
-
-        Message discarded;
-
-        // Под мьютексом реестра сервер не может добавить новый ответ
-        do {
-            result = message_queue_pop(
-                &slot->inbox,
-                &discarded,
-                0
-            );
-        } while (result == 0);
-
-        // Освобождаем слот только при успешном опустошении очереди
-        if (result == EAGAIN) {
-            slot->pid = 0;
-            slot->session_id = 0;
-            slot->login[0] = '\0';
-            slot->state = CLIENT_SLOT_FREE;
-
-            result = 0;
-        }
+        // Поток приёма уже завершён, блокировка слота удерживается до detach
+        result = shared_memory_clear_client_slot(slot);
     }
 
     int unlock_error = pthread_mutex_unlock(

@@ -1,4 +1,4 @@
-#define _POSIX_C_SOURCE 200809L
+#define _GNU_SOURCE
 
 #include "shared_memory.h"
 
@@ -33,6 +33,114 @@ static int change_shared_memory_file_lock(int fd, int operation) {
     }
 
     return 0;
+}
+
+// flock управляет всем отображением, F_OFD_SETLK - жизнью конкретного слота
+static int change_client_slot_lock(int fd, size_t index, short type) {
+    struct flock lock = {
+        .l_type = type,
+        .l_whence = SEEK_SET,
+        .l_start = (off_t)index,
+        .l_len = 1
+    };
+
+    while (fcntl(fd, F_OFD_SETLK, &lock) == -1) {
+        if (errno == EINTR) {
+            continue;
+        }
+
+        return errno == EAGAIN || errno == EACCES ? EBUSY : errno;
+    }
+
+    return 0;
+}
+
+int shared_memory_lock_registry(SharedMemory *shared) {
+    int result = pthread_mutex_lock(&shared->registry_mutex);
+
+    if (result == EOWNERDEAD) {
+        // Незавершённое подключение обнаруживается по снятой блокировке слота
+        result = pthread_mutex_consistent(&shared->registry_mutex);
+
+        if (result != 0) {
+            pthread_mutex_unlock(&shared->registry_mutex);
+        }
+    }
+
+    return result;
+}
+
+int shared_memory_claim_client_slot(SharedMemoryMapping *mapping, size_t index) {
+    if (!mapping_is_open(mapping) || mapping->is_server ||
+        index >= CHAT_MAX_CLIENTS) {
+        return EINVAL;
+    }
+
+    return change_client_slot_lock(mapping->fd, index, F_WRLCK);
+}
+
+int shared_memory_clear_client_slot(ClientSlot *slot) {
+    slot->state = CLIENT_SLOT_CLOSING;
+
+    int result = message_queue_clear(&slot->inbox);
+
+    if (result != 0) {
+        return result;
+    }
+
+    slot->pid = 0;
+    slot->session_id = 0;
+    slot->login[0] = '\0';
+    slot->state = CLIENT_SLOT_FREE;
+
+    return 0;
+}
+
+int shared_memory_reap_clients(SharedMemoryMapping *mapping) {
+    if (!mapping_is_open(mapping) || !mapping->is_server) {
+        return EINVAL;
+    }
+
+    SharedMemory *shared = mapping->data;
+    int result = shared_memory_lock_registry(shared);
+
+    if (result != 0) {
+        return result;
+    }
+
+    for (size_t i = 0; i < CHAT_MAX_CLIENTS; i++) {
+        ClientSlot *slot = &shared->clients[i];
+
+        if (slot->state == CLIENT_SLOT_FREE) {
+            continue;
+        }
+
+        result = change_client_slot_lock(mapping->fd, i, F_WRLCK);
+
+        if (result == EBUSY) {
+            result = 0;
+            continue;
+        }
+
+        if (result != 0) {
+            break;
+        }
+
+        // Блокировку больше никто не держит, поэтому очередь можно очистить
+        result = shared_memory_clear_client_slot(slot);
+        int unlock_error = change_client_slot_lock(mapping->fd, i, F_UNLCK);
+
+        if (result == 0) {
+            result = unlock_error;
+        }
+
+        if (result != 0) {
+            break;
+        }
+    }
+
+    int unlock_error = pthread_mutex_unlock(&shared->registry_mutex);
+    return unlock_error != 0 ? unlock_error : result;
 }
 
 // Уничтожает только успешно созданные очереди и мьютекс реестра
@@ -89,6 +197,13 @@ static int initialize_shared_data(SharedMemory *shared) {
         &attributes,
         PTHREAD_PROCESS_SHARED
     );
+
+    if (result == 0) {
+        result = pthread_mutexattr_setrobust(
+            &attributes,
+            PTHREAD_MUTEX_ROBUST
+        );
+    }
 
     if (result == 0) {
         result = pthread_mutex_init(
@@ -325,7 +440,7 @@ int shared_memory_is_running(SharedMemory *shared, bool *running) {
         return EINVAL;
     }
 
-    int result = pthread_mutex_lock(&shared->registry_mutex);
+    int result = shared_memory_lock_registry(shared);
 
     if (result != 0) {
         return result;
@@ -349,7 +464,7 @@ int shared_memory_stop(SharedMemoryMapping *mapping) {
 
     SharedMemory *shared = mapping->data;
 
-    int result = pthread_mutex_lock(&shared->registry_mutex);
+    int result = shared_memory_lock_registry(shared);
 
     if (result != 0) {
         return result;
@@ -365,7 +480,7 @@ int shared_memory_detach(SharedMemoryMapping *mapping) {
         return EINVAL;
     }
 
-    // close освобождает клиентскую блокировку LOCK_SH
+    // close освобождает LOCK_SH и блокировку клиентского слота
     return unmap_and_close(mapping);
 }
 

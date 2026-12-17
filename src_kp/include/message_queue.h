@@ -4,21 +4,23 @@
 #include <stddef.h>
 #include <pthread.h>
 #include <semaphore.h>
+#include <stdatomic.h>
 
 #include "protocol.h"
 
 // Кольцевая очередь для обмена сообщениями между процессами
 typedef struct {
-    // Защищает массив сообщений, индексы и счётчик
+    // Устойчивый мьютекс защищает массив сообщений и позиции
     pthread_mutex_t mutex;
 
-    // Разрешения на чтение готовых сообщений и запись в свободные ячейки
+    // Уведомления о появлении сообщений и свободного места
     sem_t available_messages;
     sem_t available_slots;
 
-    size_t head;  // Индекс следующего сообщения для чтения
-    size_t tail;  // Индекс следующей позиции для записи
-    size_t count; // Количество сообщений в очереди
+    // Счётчики чтения и записи, индекс ячейки берётся по модулю вместимости
+    // Число готовых сообщений равно tail - head
+    _Atomic uint64_t head;
+    _Atomic uint64_t tail;
 
     Message messages[CHAT_QUEUE_CAPACITY];
 } MessageQueue;
@@ -33,7 +35,10 @@ int message_queue_init(MessageQueue *queue);
 // Вызывается только после прекращения работы всех участников с очередью
 int message_queue_destroy(MessageQueue *queue);
 
-// timeout_ms задаёт ожидание разрешения семафора:
+// Очищает очередь после завершения её читателя
+int message_queue_clear(MessageQueue *queue);
+
+// timeout_ms задаёт ожидание сообщения или свободного места:
 // -1 — без ограничения, 0 — без ожидания, >0 — время в миллисекундах
 // Не ограничивает время захвата мьютекса
 
